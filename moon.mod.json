@@ -1,0 +1,9 @@
+{
+  "name": "bins-c-language/moongridworld",
+  "version": "0.1.0",
+  "readme": "README.md",
+  "repository": "https://github.com/bins-c-language/moongridworld",
+  "license": "Apache-2.0",
+  "keywords": ["reinforcement-learning", "gridworld", "benchmark", "simulation", "rl"],
+  "description": "A comprehensive Reinforcement Learning environment and benchmark suite in MoonBit, featuring unified Env APIs, classic gridworld/maze/bandit environments, baseline solvers, and trajectory visualization tools."
+}

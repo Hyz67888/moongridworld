@@ -1,0 +1,7 @@
+target/
+.moon/
+*.wasm
+*.gcda
+*.gcno
+*.log
+.DS_Store
