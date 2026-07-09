@@ -1,0 +1,6 @@
+{
+  "import": [
+    "bins-c-language/moongridworld/core",
+    "bins-c-language/moongridworld/utils"
+  ]
+}
