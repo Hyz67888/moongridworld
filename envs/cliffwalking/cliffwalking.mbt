@@ -59,12 +59,19 @@ pub fn CliffWalkingEnv::state_index(self : CliffWalkingEnv, r : Int, c : Int) ->
 }
 
 ///|
-/// Reset environment to start state `(height - 1, 0)`.
+/// Reset CliffWalking environment to start state and return initial observation (`state_index`).
 pub fn CliffWalkingEnv::reset(self : CliffWalkingEnv) -> Int {
   self.curr_r.val = self.config.height - 1
   self.curr_c.val = 0
   self.steps.val = 0
   self.state_index(self.curr_r.val, self.curr_c.val)
+}
+
+///|
+/// Reset CliffWalking environment with a new RNG seed.
+pub fn CliffWalkingEnv::reset_with_seed(self : CliffWalkingEnv, seed : UInt64) -> Int {
+  self.rng.reseed(seed)
+  self.reset()
 }
 
 ///|

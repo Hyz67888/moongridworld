@@ -89,12 +89,19 @@ pub fn GridWorldEnv::index_to_coord(self : GridWorldEnv, index : Int) -> (Int, I
 }
 
 ///|
-/// Reset environment to start position.
+/// Reset environment to start state and return initial observation (`state_index`).
 pub fn GridWorldEnv::reset(self : GridWorldEnv) -> Int {
   self.curr_r.val = self.config.start_r
   self.curr_c.val = self.config.start_c
   self.steps.val = 0
   self.state_index(self.curr_r.val, self.curr_c.val)
+}
+
+///|
+/// Reset environment with a new RNG seed and return initial observation.
+pub fn GridWorldEnv::reset_with_seed(self : GridWorldEnv, seed : UInt64) -> Int {
+  self.rng.reseed(seed)
+  self.reset()
 }
 
 ///|

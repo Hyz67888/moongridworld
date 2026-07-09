@@ -48,3 +48,10 @@ test "GridWorld reaching goal and pit" {
   let ascii_render = env.render(Ascii)
   assert_true(ascii_render.contains("A "))
 }
+
+test "GridWorld reset_with_seed" {
+  let cfg = GridWorldConfig::default()
+  let env = GridWorldEnv::new(cfg)
+  let obs = env.reset_with_seed(999UL)
+  assert_eq(obs, env.state_index(cfg.start_r, cfg.start_c))
+}
