@@ -31,4 +31,8 @@ test "Evaluator benchmark running and table formatting" {
 
   let row = res_q.to_markdown_row()
   assert_true(row.contains("| DummyEnv | Tabular Q-Learning |"))
+
+  let json = res_q.to_json()
+  assert_true(json.contains("\"env\":\"DummyEnv\""))
+  assert_true(json.contains("\"episodes\":5"))
 }

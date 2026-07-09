@@ -30,6 +30,12 @@ pub fn EvalResult::to_markdown_row(self : EvalResult) -> String {
 }
 
 ///|
+/// Serialize evaluation result to a structured JSON string report.
+pub fn EvalResult::to_json(self : EvalResult) -> String {
+  "{\"env\":\"" + self.env_name + "\",\"solver\":\"" + self.solver_name + "\",\"episodes\":" + self.episodes.to_string() + ",\"mean_return\":" + self.mean_return.to_string() + ",\"std_return\":" + self.std_return.to_string() + ",\"success_rate\":" + self.success_rate.to_string() + ",\"avg_steps\":" + self.avg_steps.to_string() + "}"
+}
+
+///|
 /// Evaluate Tabular Q-Learning on any discrete environment for `episodes` runs.
 pub fn eval_q_learning(
   env : @core.AnyDiscreteEnv,
