@@ -1,0 +1,8 @@
+{
+  "import": [
+    "bins-c-language/moongridworld/core",
+    "bins-c-language/moongridworld/utils",
+    "bins-c-language/moongridworld/solvers",
+    "bins-c-language/moongridworld/trajectory"
+  ]
+}
