@@ -15,6 +15,13 @@ pub fn RNG::new(seed : UInt64) -> RNG {
 }
 
 ///|
+/// Reseed an existing RNG instance.
+pub fn RNG::reseed(self : RNG, seed : UInt64) -> Unit {
+  self.state = seed
+  let _ = self.next_uint()
+}
+
+///|
 /// Generate next 32-bit unsigned integer.
 pub fn RNG::next_uint(self : RNG) -> UInt {
   let old_state = self.state
