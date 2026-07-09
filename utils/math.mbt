@@ -94,3 +94,32 @@ pub fn moving_average(arr : Array[Double], window : Int) -> Array[Double] {
 pub fn manhattan_distance(r1 : Int, c1 : Int, r2 : Int, c2 : Int) -> Int {
   (r1 - r2).abs() + (c1 - c2).abs()
 }
+
+///|
+/// Calculate L2 norm (Euclidean norm) of a double array vector.
+pub fn l2_norm(arr : Array[Double]) -> Double {
+  let mut sum_sq = 0.0
+  for x in arr {
+    sum_sq = sum_sq + x * x
+  }
+  sum_sq.sqrt()
+}
+
+///|
+/// Calculate cosine similarity between two vectors. Returns 0.0 if dimensions mismatch or norms are zero.
+pub fn cosine_similarity(v1 : Array[Double], v2 : Array[Double]) -> Double {
+  if v1.length() != v2.length() || v1.length() == 0 {
+    return 0.0
+  }
+  let mut dot = 0.0
+  for i = 0; i < v1.length(); i = i + 1 {
+    dot = dot + v1[i] * v2[i]
+  }
+  let norm1 = l2_norm(v1)
+  let norm2 = l2_norm(v2)
+  if norm1 < 1.0e-12 || norm2 < 1.0e-12 {
+    0.0
+  } else {
+    dot / (norm1 * norm2)
+  }
+}
