@@ -53,6 +53,23 @@ fn DummyEnv::to_any(self : DummyEnv) -> AnyDiscreteEnv {
   )
 }
 
+test "Discrete space checks" {
+  let space = Space::Discrete(4)
+  assert_eq(space.discrete_n(), 4)
+  assert_true(space.contains_discrete(0))
+  assert_true(space.contains_discrete(3))
+  assert_true(!space.contains_discrete(4))
+  assert_true(!space.contains_discrete(-1))
+}
+
+test "Box space bounds check" {
+  let box = Space::Box([-1.0, 0.0], [1.0, 10.0])
+  assert_true(box.contains_box([0.0, 5.0]))
+  assert_true(!box.contains_box([-2.0, 5.0]))
+  assert_true(!box.contains_box([0.0, 11.0]))
+  assert_true(!box.contains_box([0.0]))
+}
+
 test "core types and AnyDiscreteEnv wrapper" {
   let dummy = DummyEnv::new()
   let any_env = dummy.to_any()

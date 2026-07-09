@@ -35,6 +35,25 @@ pub fn Space::contains_discrete(self : Space, action : Int) -> Bool {
 }
 
 ///|
+/// Check whether a vector is valid within a box continuous space bounds.
+pub fn Space::contains_box(self : Space, val : Array[Double]) -> Bool {
+  match self {
+    Box(low, high) => {
+      if val.length() != low.length() || val.length() != high.length() {
+        return false
+      }
+      for i = 0; i < val.length(); i = i + 1 {
+        if val[i] < low[i] || val[i] > high[i] {
+          return false
+        }
+      }
+      true
+    }
+    _ => false
+  }
+}
+
+///|
 /// Result of executing one environment step (`action`).
 pub(all) struct StepResult[S] {
   obs : S
