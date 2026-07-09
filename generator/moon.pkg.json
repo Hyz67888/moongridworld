@@ -1,0 +1,7 @@
+{
+  "import": [
+    "bins-c-language/moongridworld/utils",
+    "bins-c-language/moongridworld/envs/gridworld",
+    "bins-c-language/moongridworld/envs/maze"
+  ]
+}
