@@ -19,6 +19,18 @@ test "Tabular Q-Learning update and epsilon decay" {
   assert_true(agent.epsilon.val < initial_eps)
 }
 
+test "Tabular Q-Learning model persistence" {
+  let cfg = TabularConfig::default(4, 2)
+  let agent1 = TabularQLearning::new(cfg)
+  let _ = agent1.update(1, 0, 5.0, 2, true)
+  let dump = agent1.q_table_dump()
+
+  let agent2 = TabularQLearning::new(cfg)
+  assert_true(agent2.q_table_load(dump))
+  assert_true((agent2.get_q(1, 0) - agent1.get_q(1, 0)).abs() < 1.0e-9)
+  assert_true(!agent2.q_table_load([1.0]))
+}
+
 test "Tabular SARSA update and policy extraction" {
   let cfg = TabularConfig::default(5, 2)
   let agent = TabularSARSA::new(cfg)

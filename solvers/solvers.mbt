@@ -156,6 +156,28 @@ pub fn TabularQLearning::extract_policy(self : TabularQLearning) -> Array[Int] {
 }
 
 ///|
+/// Dump Q-table weights to array for checkpoint saving.
+pub fn TabularQLearning::q_table_dump(self : TabularQLearning) -> Array[Double] {
+  let weights = []
+  for i = 0; i < self.q_table.length(); i = i + 1 {
+    weights.push(self.q_table[i])
+  }
+  weights
+}
+
+///|
+/// Load Q-table weights from array checkpoint. Returns true if dimension matches and loaded successfully.
+pub fn TabularQLearning::q_table_load(self : TabularQLearning, weights : Array[Double]) -> Bool {
+  if weights.length() != self.q_table.length() {
+    return false
+  }
+  for i = 0; i < weights.length(); i = i + 1 {
+    self.q_table[i] = weights[i]
+  }
+  true
+}
+
+///|
 /// Tabular SARSA Agent (on-policy TD control).
 pub(all) struct TabularSARSA {
   config : TabularConfig
