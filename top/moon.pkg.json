@@ -1,0 +1,13 @@
+{
+  "is-main": true,
+  "import": [
+    "bins-c-language/moongridworld/envs/gridworld",
+    "bins-c-language/moongridworld/envs/cliffwalking",
+    "bins-c-language/moongridworld/envs/frozenlake",
+    "bins-c-language/moongridworld/envs/bandit",
+    "bins-c-language/moongridworld/envs/maze",
+    "bins-c-language/moongridworld/generator",
+    "bins-c-language/moongridworld/solvers",
+    "bins-c-language/moongridworld/evaluator"
+  ]
+}
